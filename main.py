@@ -1,5 +1,5 @@
 import sys
-from todo.commands import add_task, list_tasks
+from todo.commands import add_task, list_tasks, mark_done, remove_task
 
 def main():
     if len(sys.argv) < 2:
@@ -14,12 +14,10 @@ def main():
             return
         add_task(sys.argv)
 
-    elif cmd == "list":
-        list_tasks()
-
-    else:
-        print(f"Unknown command: {cmd}")
-        print("Available commands: add, list")
+    elif cmd == "done":
+        mark_done(int(sys.argv[2]))
+    elif cmd == "remove":
+        remove_task(int(sys.argv[2]))
 
 if __name__ == "__main__":
     main()
